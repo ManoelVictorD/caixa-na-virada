@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caixa na Virada · caixa-na-virada</title>
+<meta name="description" content="Automação local da carteira do Simples na virada do regime de caixa: separa recebido de auferido, aplica a transição de dezembro e lista o que conferir.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topo">
+<span class="selo-tipo">Automação/IA</span>
+<h1>Caixa na Virada</h1>
+<p>Automação local da carteira do Simples na virada do regime de caixa: separa recebido de auferido, aplica a transição de dezembro e lista o que conferir.</p>
+<p><strong>A dor:</strong> Regime de caixa na apuração mensal do Simples acaba em 01/01/2027, com regra de transição obrigatória já na apuração de dezembro/2026.</p>
+<nav aria-label="Atalhos"><a href="#resultado">Resultado</a></nav></header>
+<main class="grade">
+<section class="cartao" aria-label="Ferramenta">
+ <h2>Use agora, sem cadastro e sem enviar dado</h2>
+ <label for="f-carteira">Carteira (nome;recebido;auferido;a receber por linha)</label><textarea id="f-carteira" rows="5">Loja A;10000;14000;4000
+Serviço B;5000;5000;0</textarea>
+ <button class="acao" id="btn-calcular" type="button">Calcular e conferir</button>
+</section>
+<section class="cartao" aria-label="Resultado">
+ <h2>Resultado com fundamento</h2>
+ <div id="resultado" class="resultado" aria-live="polite">
+ <p>Preencha e calcule. O estado inicial já mostra um exemplo conferido.</p></div>
+</section>
+<section class="cartao" aria-label="Método">
+ <h2>Como a regra funciona</h2><p>Regime de caixa na apuração mensal do Simples acaba em 01/01/2027, com regra de transição obrigatória já na apuração de dezembro/2026.</p>
+ <p>Fonte: Lei Complementar nº 214/2025, art. 517, e Resoluções CGSN nº 190/2026 e nº 196/2026, conforme análise de mercado de 26/12/2026.</p>
+ <p>Recorte declarado e validade de revisão até 2027-02-28. O que a fonte
+ não publica aparece como não publicado ou nulo, nunca como zero inventado.
+ Tudo roda no seu navegador; nenhum dado sai daqui.</p>
+</section>
+<aside class='cartao'><h2>Fechamento de dezembro</h2><dl><dt>Transição</dt><dd>auferido e não recebido</dd><dt>Janeiro</dt><dd>só receita auferida</dd></dl></aside>
+</main>
+<footer>
+<p>caixa-na-virada · código aberto MIT · feito no Brasil, em português do Brasil.
+Cybersecurity e IA Aplicada com fonte, data e recorte declarado.</p>
+<p><a href="https://github.com/ManoelVictorD/caixa-na-virada">Código e documentação no GitHub</a></p>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

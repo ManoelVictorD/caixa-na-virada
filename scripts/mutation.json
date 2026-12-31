@@ -1,0 +1,5 @@
+{
+  "arquivo": "caixa_virada.py",
+  "de": "transicao = round(a_receber, 2)",
+  "para": "transicao = 0.0"
+}
