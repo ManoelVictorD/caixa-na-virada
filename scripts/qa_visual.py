@@ -10,9 +10,12 @@ tools-axe (npm ci com lockfile), zero violação critical ou serious.
 Estados exercitados de verdade: carregando com aria-busy e
 skeleton, vazio com próxima ação e erro com correção.
 """
+import functools
+import http.server
 import json
 import pathlib
 import sys
+import threading
 
 from playwright.sync_api import sync_playwright
 
@@ -77,6 +80,13 @@ def main() -> int:
     baseline = json.loads(BASELINE.read_text(encoding="utf-8"))
     tolerancia = float(baseline["tolerancia_px"])
     SAIDA.mkdir(parents=True, exist_ok=True)
+    # Servir por HTTP local: em file:// o axe tenta ler a folha de
+    # estilos por XHR e o CORS de origem nula polui o console.
+    manipulador = functools.partial(
+        http.server.SimpleHTTPRequestHandler, directory=str(RAIZ))
+    servidor = http.server.ThreadingHTTPServer(("127.0.0.1", 0), manipulador)
+    porta = servidor.server_address[1]
+    threading.Thread(target=servidor.serve_forever, daemon=True).start()
     erros = []
     problemas = []
     with sync_playwright() as pw:
@@ -86,7 +96,7 @@ def main() -> int:
             pagina.on("console", lambda m: erros.append(m.text)
                       if m.type == "error" else None)
             pagina.on("pageerror", lambda e: erros.append(str(e)))
-            pagina.goto((RAIZ / "index.html").as_uri())
+            pagina.goto(f"http://127.0.0.1:{porta}/index.html")
             pagina.wait_for_timeout(400)
             overflow = pagina.evaluate(
                 "document.documentElement.scrollWidth > innerWidth + 1")
@@ -112,6 +122,7 @@ def main() -> int:
                 problemas += exercitar_estados(pagina)
             pagina.close()
         navegador.close()
+    servidor.shutdown()
     if erros:
         problemas.append(f"console com erro: {erros}")
     if problemas:

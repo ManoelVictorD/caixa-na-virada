@@ -80,7 +80,7 @@ def buscar_com_retry(url: str, timeout: float) -> bytes:
         abridor.add_handler(urllib.request.HTTPDefaultErrorHandler())
         abridor.add_handler(urllib.request.HTTPErrorProcessor())
         try:
-            with abridor.open(url, timeout=timeout) as resp:  # noqa: S310
+            with abridor.open(url, timeout=timeout) as resp:
                 return resp.read()
         except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as erro:
             ultimo_erro = erro
