@@ -25,6 +25,8 @@ jobs:
         run: pip install coverage ruff mypy
       - name: Lint de design e conteúdo
         run: node scripts/design-lint.mjs
+      - name: Estados da interface no núcleo JS
+        run: node --check assets/app.js && node scripts/test_estados.mjs
       - name: Lint Python
         run: ruff check src tests scripts
       - name: Tipos
@@ -48,6 +50,11 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+      - name: Instalar axe-core com lockfile
+        run: npm ci --ignore-scripts --prefix tools-axe
       - name: Instalar navegador de teste
         run: pip install playwright==1.66.0 && python -m playwright install --with-deps chromium
       - name: QA visual, acessibilidade e console

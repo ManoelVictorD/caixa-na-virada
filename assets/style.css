@@ -19,7 +19,7 @@ border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
 input[type=checkbox]{width:auto;transform:scale(1.3);margin-right:.5rem}
 button.acao{margin-top:1.1rem;background:var(--accent);color:#fff;border:0;
 border-radius:12px;padding:.8rem 1.4rem;font:inherit;font-weight:800;cursor:pointer}
-.resultado{border-left:6px solid var(--accent2);padding-left:1rem}
+.resultado{border-left:6px solid var(--accent2);padding-left:1rem;min-height:12rem}
 .erro{color:#b91c1c;font-weight:700}footer{padding:2rem clamp(1rem,5vw,4rem);
 max-width:1180px;margin:auto;border-top:1px solid var(--linha)}
 .abas{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
@@ -50,3 +50,31 @@ th{cursor:pointer}tbody tr{cursor:pointer}tbody tr:hover{background:var(--linha)
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .cartao{border-radius:14px 14px 14px 2px;box-shadow:-6px 6px 0 var(--linha)} .topo{text-align:right}
 body{font-size:24px} .cartao{padding:2.88rem} .grade{gap:3.49rem;padding-top:2.93rem} h1{font-size:clamp(2.96rem,6vw,4.89rem)} .topo{padding-top:4.17rem}
+
+/* Estados da tela: carregando com skeleton de altura reservada,
+   vazio com próxima ação e erro com correção, sem salto de layout. */
+.carregando-aviso{font-weight:700;color:var(--accent)}
+.skeleton{height:1.1rem;margin:.7rem 0;border-radius:8px;
+background:linear-gradient(90deg,var(--linha),transparent,var(--linha));
+background-size:200% 100%;animation:carregando-pulso 1.2s ease-in-out infinite}
+.skeleton:nth-of-type(3){width:72%}
+.skeleton:nth-of-type(4){width:48%}
+@keyframes carregando-pulso{from{background-position:200% 0}to{background-position:-200% 0}}
+button.acao:disabled{opacity:.55;cursor:wait}
+@media(prefers-reduced-motion:reduce){.skeleton{animation:none}}
+/* Cores forçadas do sistema: foco, estado e borda nunca só por cor
+   própria nem por sombra (ESP-16). */
+@media (forced-colors: active){
+  body{background:Canvas;color:CanvasText}
+  .cartao,.resultado{border:1px solid CanvasText;box-shadow:none}
+  .selo-tipo{border-color:CanvasText;color:CanvasText}
+  a{color:LinkText}
+  :focus-visible{outline:3px solid Highlight;outline-offset:2px}
+  button.acao{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}
+  button.acao:disabled{color:GrayText;border-color:GrayText}
+  input,select,textarea{background:Canvas;color:CanvasText;border:1px solid CanvasText}
+  .erro,.carregando-aviso{color:CanvasText;text-decoration:underline}
+  .skeleton{background:Canvas;border:1px solid CanvasText;animation:none}
+  .preenche{background:Highlight}
+  .trilho{border:1px solid CanvasText}
+}

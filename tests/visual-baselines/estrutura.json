@@ -1,0 +1,45 @@
+{
+  "descricao": "Baseline estrutural versionada da vitrine: medidas e textos esperados por largura, comparados no QA visual com tolerancia declarada. Screenshot de cada largura fica como artefato do CI para olho humano.",
+  "tolerancia_px": 1.5,
+  "larguras": {
+    "desktop": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "titulo": "Caixa na Virada · caixa-na-virada",
+      "h1": "Caixa na Virada",
+      "cartoes": 4,
+      "botao": "Calcular e conferir",
+      "corpo_fonte_px": 24,
+      "h1_fonte_px": 78.24,
+      "resultado_min_altura_px": 192
+    },
+    "tablet": {
+      "viewport": [
+        834,
+        1112
+      ],
+      "titulo": "Caixa na Virada · caixa-na-virada",
+      "h1": "Caixa na Virada",
+      "cartoes": 4,
+      "botao": "Calcular e conferir",
+      "corpo_fonte_px": 24,
+      "h1_fonte_px": 50.04,
+      "resultado_min_altura_px": 192
+    },
+    "mobile": {
+      "viewport": [
+        390,
+        844
+      ],
+      "titulo": "Caixa na Virada · caixa-na-virada",
+      "h1": "Caixa na Virada",
+      "cartoes": 4,
+      "botao": "Calcular e conferir",
+      "corpo_fonte_px": 24,
+      "h1_fonte_px": 47.36,
+      "resultado_min_altura_px": 192
+    }
+  }
+}
