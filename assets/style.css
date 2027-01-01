@@ -78,3 +78,11 @@ button.acao:disabled{opacity:.55;cursor:wait}
   .preenche{background:Highlight}
   .trilho{border:1px solid CanvasText}
 }
+
+/* Overflow 2027-01-01 (17px em 320px): o rotulo longo com ponto e
+   virgula nao quebrava e estourava o cartao. Item de grade pode
+   encolher, texto longo quebra e o padding do cartao cede no celular. */
+.grade > * { min-width: 0; }
+.cartao, label { overflow-wrap: anywhere; }
+input, select, textarea { min-width: 0; }
+@media (max-width: 640px) { .cartao { padding: 1.3rem; } }
